@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hotel Carlton, Bilbao. Propuesta de G&amp;G Elcano</title>
+<meta name="description" content="Propuesta de web para el Hotel Carlton de Bilbao: se recorre planta a planta y se elige la habitación viéndola por dentro.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hotel Carlton, Bilbao. Propuesta de G&amp;G Elcano">
+<meta property="og:description" content="Entra en el hotel planta a planta y elige la habitación viéndola por dentro.">
+<meta property="og:url" content="https://ggelcano.github.io/propuesta-hotel-carlton/">
+<meta property="og:image" content="https://ggelcano.github.io/propuesta-hotel-carlton/vista.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#efe8db">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23efe8db' stroke='%23a07a35'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' text-anchor='middle' fill='%232b241c'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="letras/Italiana-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="letras/Jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("quieto"))document.documentElement.classList.add("quieto")}catch(e){}</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-etapa="portada" data-luz="dia">
+<main id="escena">
+  <div id="plaza"><canvas id="pluma" aria-label="El Hotel Carlton visto desde la plaza Moyúa"></canvas><img id="noche" alt="" aria-hidden="true"></div>
+  <video id="vuelo" muted playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+  <div id="mesa">
+    <img id="base" alt=""><img id="tapa" alt=""><img id="entero" alt="El hotel visto desde arriba">
+    <svg id="zonas" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-label="Plano del hotel"></svg>
+  </div>
+  <div id="nota"></div>
+  <canvas id="cuarto" tabindex="0" aria-label="La habitación. Arrastra o usa las flechas para mirar alrededor"></canvas>
+  <div id="puntos"></div>
+  <div id="raya" role="slider" tabindex="0" aria-label="Mueve la raya para comparar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 2 9l6 6M18 3l6 6-6 6"/></svg></i></div>
+  <div id="velo"></div>
+</main>
+
+<header id="cab">
+  <a class="marca" href="#inicio">Hotel Carlton</a>
+  <nav aria-label="Principal"><a href="#vestibulo">Vestíbulo</a><a href="#plantas">Plantas</a><a href="#doble">Doble</a><a href="#superior">Superior</a><a href="#junior">Júnior suite</a><a href="#suite">Suite Imperial</a></nav>
+  <button id="luz" type="button" aria-pressed="false"><svg class="sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg><svg class="luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4z"/></svg><span></span></button>
+  <button id="reservar" type="button">Reservar</button>
+</header>
+
+<section id="portada" class="tarjeta" aria-labelledby="t-portada">
+  <h1 id="t-portada">Entra antes de&nbsp;llegar</h1>
+  <p>Recorre el hotel planta a planta y elige la habitación viéndola por dentro.</p>
+  <button class="bot" id="entrar" type="button">Entrar en el hotel</button>
+  <small>Propuesta de G&amp;G Elcano para el Hotel Carlton. Las imágenes están hechas por ordenador. <button id="calma" type="button">Reducir animaciones</button></small>
+</section>
+
+<section id="plantas" class="panel" aria-labelledby="t-plantas">
+  <h2 id="t-plantas">Elige planta</h2>
+  <ul id="ascensor"></ul>
+</section>
+
+<section id="tipos" class="tarjeta" aria-live="polite">
+  <h2></h2><p></p><ul></ul><small>Distribución orientativa</small>
+</section>
+
+<section id="ficha" class="tarjeta" aria-live="polite">
+  <h2></h2><p class="donde"></p>
+  <div id="lado" role="group" aria-label="Hacia dónde da"><button type="button" data-l="calle">A la calle</button><button type="button" data-l="patio">Al patio</button></div>
+  <div class="precio"><b></b><span>la noche</span></div>
+  <div class="botones"><button class="bot" id="f-reservar" type="button">Reservar</button><button class="bot dos" id="f-otro" type="button"></button></div>
+  <small></small>
+</section>
+
+<div id="pest" role="tablist" aria-label="Sitios del hotel"><a role="tab" href="#vestibulo">Vestíbulo</a><a role="tab" href="#doble">Doble</a><a role="tab" href="#superior">Superior</a><a role="tab" href="#junior">Júnior<i>&nbsp;suite</i></a><a role="tab" href="#suite">Suite<span>&nbsp;Imperial</span></a></div>
+
+<button id="volver" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
+<button id="ir" type="button" hidden><span></span></button>
+
+<div class="eti tarjeta" id="e1">Doble<b>294&nbsp;€</b></div>
+<div class="eti tarjeta" id="e2">Superior<b>344&nbsp;€</b></div>
+<div id="mas" class="tarjeta"><b>50&nbsp;€ más</b>Se entiende al verla</div>
+<button class="bot dos" id="salir" type="button">Terminar de comparar</button>
+<div id="pista">Arrastra para mirar</div>
+<div id="aviso" role="status"></div>
+
+<dialog id="reserva" class="tarjeta" aria-labelledby="t-reserva">
+  <h2 id="t-reserva">Reservar</h2>
+  <p></p>
+  <button class="bot" type="button" value="cerrar">Seguir mirando</button>
+</dialog>
+<noscript>Esta web necesita JavaScript para enseñar el hotel por dentro.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
