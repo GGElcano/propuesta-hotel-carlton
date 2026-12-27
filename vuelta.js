@@ -13,7 +13,7 @@ vec3 rumbo(vec3 k){
 vec3 mira(sampler2D t,vec3 d,vec2 px,vec2 lat){                                       // lat: la mas baja y la mas alta que trae la imagen
   vec2 uv=vec2(fract(atan(d.x,d.z)/6.2831853+.5),clamp((lat.y-asin(clamp(d.y,-1.,1.)))/(lat.y-lat.x),.001,.999));
   vec3 m=textureLod(t,uv,0.).rgb,v=textureLod(t,uv+vec2(px.x,0.),0.).rgb+textureLod(t,uv-vec2(px.x,0.),0.).rgb+textureLod(t,uv+vec2(0.,px.y),0.).rgb+textureLod(t,uv-vec2(0.,px.y),0.).rgb;
-  return clamp(m+(m-v*.25)*.4,0.,1.);
+  return clamp(m+(m-v*.25)*.25,0.,1.);
 }
 void main(){
   vec3 d=rumbo(uCam),c;
